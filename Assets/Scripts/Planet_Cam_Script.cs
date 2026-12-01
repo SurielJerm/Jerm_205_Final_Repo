@@ -25,21 +25,31 @@ public class Planet_Cam_Script : MonoBehaviour
         //Exit Planet Cam
         if (rightClickAction.IsPressed())
         {
-            MainCam.gameObject.SetActive(true);
-            Pointer.SetActive(true);
-            gameObject.SetActive(false);
-            Pointer2.SetActive(false);
+            ReturnToMain();
         }
     }
 
     void CursorMovement()
     {
+        //Cursor
+        Cursor.lockState = CursorLockMode.Confined;
+        Cursor.visible = false;
+        Pointer.SetActive(false);
+        Pointer2.gameObject.SetActive(true);
+
+        //Movement
         Vector2 cursorInput = cursorAction.ReadValue<Vector2>();
-        Debug.Log(cursorInput);
         float x = cursorInput.x;
         float y = cursorInput.y;
         Pointer2.transform.position = new Vector3(x, y, 0f);
+    }
 
-        Cursor.visible = false;
+    void ReturnToMain()
+    {
+            gameObject.SetActive(false);
+            Pointer2.SetActive(false);
+
+            MainCam.gameObject.SetActive(true);
+            Pointer.SetActive(true);
     }
 }

@@ -25,7 +25,6 @@ public class Camera_Script : MonoBehaviour
         clickAction = InputSystem.actions.FindAction("Click");
 
         MainCam.gameObject.SetActive(true);
-        Pointer.SetActive(false);
         Cam1.gameObject.SetActive(false);
         Cam2.gameObject.SetActive(false);
         Cam3.gameObject.SetActive(false);
@@ -52,16 +51,19 @@ public class Camera_Script : MonoBehaviour
     #region Camera Stuff
     void CamMovement()
     {
+        //Cursor
+        Cursor.lockState = CursorLockMode.Locked;
+        Pointer.SetActive(true);
+        Pointer2.SetActive(false);
+
+        //Rotation with Mouse
         Vector2 lookInput = lookAction.ReadValue<Vector2>();
         float x = lookInput.x * Time.deltaTime * camSpeed;
         float y = lookInput.y * Time.deltaTime * camSpeed;
-        
         yRotation += x;
         xRotation -= y;
         xRotation = Mathf.Clamp(xRotation, -clamp, clamp);
         transform.rotation = Quaternion.Euler(xRotation + defaultRotation, yRotation, 0f);
-        
-        Cursor.lockState = CursorLockMode.Locked;
     }
     #endregion
 
@@ -84,24 +86,24 @@ public class Camera_Script : MonoBehaviour
 
         if (Physics.Raycast(selectRay, out selectHit) && selectHit.collider.gameObject.CompareTag("Planet1"))
         {
+            Pointer.SetActive(false);
+            MainCam.gameObject.SetActive(false);
             Cam1.gameObject.SetActive(true);
             Pointer2.SetActive(true);
-            MainCam.gameObject.SetActive(false);
-            Cursor.lockState = CursorLockMode.None;
         }
         else if (Physics.Raycast(selectRay, out selectHit) && selectHit.collider.gameObject.CompareTag("Planet2"))
         {
+             Pointer.SetActive(false);
+            MainCam.gameObject.SetActive(false);
             Cam2.gameObject.SetActive(true);
             Pointer2.SetActive(true);
-            MainCam.gameObject.SetActive(false);
-            Cursor.lockState = CursorLockMode.None;
         }
         else if (Physics.Raycast(selectRay, out selectHit) && selectHit.collider.gameObject.CompareTag("Planet3"))
         {
+            Pointer.SetActive(false);
+            MainCam.gameObject.SetActive(false);
             Cam3.gameObject.SetActive(true);
             Pointer2.SetActive(true);
-            MainCam.gameObject.SetActive(false);
-            Cursor.lockState = CursorLockMode.None;
         }
     }
     #endregion
