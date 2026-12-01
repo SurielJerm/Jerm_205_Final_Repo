@@ -1,3 +1,4 @@
 ﻿<Solution>
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="../Jerm_GD_205_Repo/Assembly-CSharp-Editor.csproj" />
 </Solution>
