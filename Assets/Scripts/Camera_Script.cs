@@ -8,8 +8,10 @@ public class Camera_Script : MonoBehaviour
 
     [SerializeField] float camSpeed = 0f;
     [SerializeField] float clamp = 0f;
+    [SerializeField] float defaultRotation = 0f;
     float xRotation;
     float yRotation;
+    
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -32,14 +34,14 @@ public class Camera_Script : MonoBehaviour
         yRotation += x;
         xRotation -= y;
         xRotation = Mathf.Clamp(xRotation, -clamp, clamp);
-        transform.rotation = Quaternion.Euler(xRotation, yRotation, 0f);
+        transform.rotation = Quaternion.Euler(xRotation + defaultRotation, yRotation, 0f);
 
     }
 
     void FixedUpdate()
     {
         //Click
-        if (clickAction.WasPressedThisFrame())
+        if (clickAction.IsPressed())
         {
             Select();
         }
