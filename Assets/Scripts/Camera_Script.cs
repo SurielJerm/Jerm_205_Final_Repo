@@ -14,7 +14,8 @@ public class Camera_Script : MonoBehaviour
     InputAction clickAction;
     [SerializeField] float camSpeed = 0f;
     [SerializeField] float clamp = 0f;
-    [SerializeField] float defaultRotation = 0f;
+    [SerializeField] float defaultRotX = 0f;
+    [SerializeField] float defaultRotY = 0f;
     float xRotation;
     float yRotation;
     
@@ -63,7 +64,7 @@ public class Camera_Script : MonoBehaviour
         yRotation += x;
         xRotation -= y;
         xRotation = Mathf.Clamp(xRotation, -clamp, clamp);
-        transform.rotation = Quaternion.Euler(xRotation + defaultRotation, yRotation, 0f);
+        transform.rotation = Quaternion.Euler(xRotation + defaultRotX, yRotation + defaultRotY, 0f);
     }
     #endregion
 
