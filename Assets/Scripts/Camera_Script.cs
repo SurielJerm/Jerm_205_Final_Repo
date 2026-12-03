@@ -3,59 +3,91 @@ using UnityEngine.InputSystem;
 
 public class Camera_Script : MonoBehaviour
 {
+    public UI_Script uiScript;
+
+    //Main Camera Stuff
     public Camera MainCam;
+    [SerializeField] float camSpeed = 0f;
+    [SerializeField] float clampX = 0f;
+    [SerializeField] float clampY = 0f;
+    [SerializeField] float defaultRotX = 0f;
+    [SerializeField] float defaultRotY = 0f;
+        float xRotation;
+        float yRotation;
+    public GameObject Pointer;
+
+    //Planet Camera Stuff
     public Camera Cam1;
     public Camera Cam2;
     public Camera Cam3;
-    public GameObject Pointer;
     public GameObject Pointer2;
-
+    
+    //Inputs
     InputAction lookAction;
     InputAction clickAction;
-    [SerializeField] float camSpeed = 0f;
-    [SerializeField] float clamp = 0f;
-    [SerializeField] float defaultRotX = 0f;
-    [SerializeField] float defaultRotY = 0f;
-    float xRotation;
-    float yRotation;
+    InputAction rightClickAction;
+    InputAction cursorAction;
     
     
     void Start()
     {
         lookAction = InputSystem.actions.FindAction("Look");
         clickAction = InputSystem.actions.FindAction("Click");
+        rightClickAction = InputSystem.actions.FindAction("RightClick");
+        cursorAction = InputSystem.actions.FindAction("Point");
 
-        MainCam.gameObject.SetActive(true);
+        uiScript = GameObject.FindGameObjectWithTag("UI Manager").GetComponent<UI_Script>();
+
         Cam1.gameObject.SetActive(false);
         Cam2.gameObject.SetActive(false);
         Cam3.gameObject.SetActive(false);
         Pointer2.SetActive(false);
+
+        MainCam.gameObject.SetActive(true);
+        Pointer.SetActive(true);
     }
 
 
     void Update()
     {
-        CamMovement();
+        if (MainCam.gameObject.activeSelf && uiScript.PauseMenu.activeSelf == false)
+        {
+            CamMovement();
+        }
+
+        if (Cam1.gameObject.activeSelf || Cam2.gameObject.activeSelf || Cam3.gameObject.activeSelf)
+        {
+            CursorMovement();
+
+            //Exit Planet Cam
+            if (rightClickAction.IsPressed())
+            {
+                ReturnToMain();
+            }
+        }
+
+        if (MainCam.gameObject.activeSelf && uiScript.PauseMenu.activeSelf == true)
+        {
+            CursorMovement();
+        }
     }
 
     void FixedUpdate()
     {
-        MouseOverlap();
-
-        //Click
-        if (clickAction.IsPressed())
+        if (MainCam.gameObject.activeSelf && clickAction.IsPressed())
         {
-            SelectPlanet();
+            CameraSwap();
         }
     }
 
-    #region Camera Stuff
-    void CamMovement()
+    #region Main Camera
+    public void CamMovement()
     {
         //Cursor
+        Pointer2.SetActive(false);
+
         Cursor.lockState = CursorLockMode.Locked;
         Pointer.SetActive(true);
-        Pointer2.SetActive(false);
 
         //Rotation with Mouse
         Vector2 lookInput = lookAction.ReadValue<Vector2>();
@@ -63,15 +95,16 @@ public class Camera_Script : MonoBehaviour
         float y = lookInput.y * Time.deltaTime * camSpeed;
         yRotation += x;
         xRotation -= y;
-        xRotation = Mathf.Clamp(xRotation, -clamp, clamp);
-        transform.rotation = Quaternion.Euler(xRotation + defaultRotX, yRotation + defaultRotY, 0f);
-    }
-    #endregion
+        xRotation = Mathf.Clamp(xRotation, -clampX, clampX);
+        yRotation = Mathf.Clamp(yRotation, -clampY, clampY);
 
-    #region Mouse Stuff
+        MainCam.transform.rotation = Quaternion.Euler(xRotation + defaultRotX, yRotation + defaultRotY, 0f);
+    
+    }
+    
     void MouseOverlap() 
     {
-        Ray mouseRay = Camera.main.ViewportPointToRay(new Vector3 (0.5f, 0.5f, 0f));
+        Ray mouseRay = MainCam.ViewportPointToRay(new Vector3 (0.5f, 0.5f, 0f));
         RaycastHit mouseHit = new RaycastHit();
 
         if (Physics.Raycast(mouseRay, out mouseHit))
@@ -79,23 +112,27 @@ public class Camera_Script : MonoBehaviour
             Debug.Log(mouseHit.collider.gameObject.name);
         }
     }
+    #endregion
 
-    void SelectPlanet()
+    #region Swapping Cameras
+    void CameraSwap()
     {
-        Ray selectRay = Camera.main.ViewportPointToRay(new Vector3 (0.5f, 0.5f, 0f));
+        Ray selectRay = MainCam.ViewportPointToRay(new Vector3 (0.5f, 0.5f, 0f));
         RaycastHit selectHit = new RaycastHit();
 
         if (Physics.Raycast(selectRay, out selectHit) && selectHit.collider.gameObject.CompareTag("Planet1"))
         {
             Pointer.SetActive(false);
             MainCam.gameObject.SetActive(false);
+
             Cam1.gameObject.SetActive(true);
             Pointer2.SetActive(true);
         }
         else if (Physics.Raycast(selectRay, out selectHit) && selectHit.collider.gameObject.CompareTag("Planet2"))
         {
-             Pointer.SetActive(false);
+            Pointer.SetActive(false);
             MainCam.gameObject.SetActive(false);
+
             Cam2.gameObject.SetActive(true);
             Pointer2.SetActive(true);
         }
@@ -103,9 +140,39 @@ public class Camera_Script : MonoBehaviour
         {
             Pointer.SetActive(false);
             MainCam.gameObject.SetActive(false);
+
             Cam3.gameObject.SetActive(true);
             Pointer2.SetActive(true);
         }
+    }
+    #endregion
+
+    #region Planet Cameras
+    public void CursorMovement()
+    {
+        //Cursor
+        Cursor.visible = false;
+        Pointer.SetActive(false);
+
+        Cursor.lockState = CursorLockMode.Confined;
+        Pointer2.SetActive(true);
+
+        //Movement
+        Vector2 cursorInput = cursorAction.ReadValue<Vector2>();
+        float x = cursorInput.x;
+        float y = cursorInput.y;
+        Pointer2.transform.position = new Vector3(x, y, 0f);
+    }
+
+    void ReturnToMain()
+    {
+            Cam1.gameObject.SetActive(false);
+            Cam2.gameObject.SetActive(false);
+            Cam3.gameObject.SetActive(false);
+            Pointer2.SetActive(false);
+
+            MainCam.gameObject.SetActive(true);
+            Pointer.SetActive(true);
     }
     #endregion
 }

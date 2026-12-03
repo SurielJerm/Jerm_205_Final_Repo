@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Planet_Script : MonoBehaviour
 {
+    public UI_Script uiScript;
     public Transform SunPos;
     [SerializeField] float speed = 0f;
     [SerializeField] float radius = 0f;
@@ -11,11 +12,16 @@ public class Planet_Script : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        uiScript = GameObject.FindGameObjectWithTag("UI Manager").GetComponent<UI_Script>();
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
+    {
+       Orbit();
+    }
+
+    public void Orbit()
     {
         num += speed;
         float x = SunPos.position.x + radius * Mathf.Cos(num);

@@ -1,8 +1,9 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class Menu_Script : MonoBehaviour
+public class Main_Menu_Script : MonoBehaviour
 {
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void PlayGame()
     {
         SceneManager.LoadSceneAsync(1);

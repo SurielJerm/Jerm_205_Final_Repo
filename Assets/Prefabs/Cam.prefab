@@ -12,9 +12,8 @@ GameObject:
   - component: {fileID: 2008640135361147445}
   - component: {fileID: 5826142318686366737}
   - component: {fileID: 1093413172636439606}
-  - component: {fileID: 1969715143516507952}
   m_Layer: 0
-  m_Name: Cam 1
+  m_Name: Cam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -138,16 +137,3 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!114 &1969715143516507952
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2211071276380840781}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1eed031849eaf6349aee39364fd37962, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Planet_Cam_Script
-  MainCam: {fileID: 0}
