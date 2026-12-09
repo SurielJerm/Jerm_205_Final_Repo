@@ -33,15 +33,18 @@ public class UI_Script : MonoBehaviour
     public void PauseGame()
     {
         PauseMenu.SetActive(true);
+        Time.timeScale = 0f;
     }
 
     public void ResumeGame()
     {
         PauseMenu.SetActive(false);
+        Time.timeScale = 1f;
     }
 
     public void QuitToMain()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadSceneAsync(0);
     }
     #endregion

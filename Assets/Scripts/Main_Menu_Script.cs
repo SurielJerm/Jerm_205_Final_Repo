@@ -3,7 +3,13 @@ using UnityEngine.SceneManagement;
 
 public class Main_Menu_Script : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
+    void Update()
+    {
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+    }
+
     public void PlayGame()
     {
         SceneManager.LoadSceneAsync(1);

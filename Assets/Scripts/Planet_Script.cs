@@ -6,6 +6,7 @@ public class Planet_Script : MonoBehaviour
     public Transform SunPos;
     [SerializeField] float speed = 0f;
     [SerializeField] float radius = 0f;
+    [SerializeField] float height;
     [SerializeField] float num = 0f;
 
 
@@ -13,6 +14,7 @@ public class Planet_Script : MonoBehaviour
     void Start()
     {
         uiScript = GameObject.FindGameObjectWithTag("UI Manager").GetComponent<UI_Script>();
+        height = Random.Range(-5f, 5f);
     }
 
     // Update is called once per frame
@@ -26,6 +28,7 @@ public class Planet_Script : MonoBehaviour
         num += speed;
         float x = SunPos.position.x + radius * Mathf.Cos(num);
         float z = SunPos.position.z + radius * Mathf.Sin(num);
-        transform.position = new Vector3(x, 0f, z);
+        transform.position = new Vector3(x, height, z);
+        
     }
 }

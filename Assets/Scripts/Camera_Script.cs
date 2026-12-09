@@ -7,6 +7,8 @@ public class Camera_Script : MonoBehaviour
 
     //Main Camera Stuff
     public Camera MainCam;
+    public GameObject Pointer;
+    public GameObject Pointer3;
     [SerializeField] float camSpeed = 0f;
     [SerializeField] float clampX = 0f;
     [SerializeField] float clampY = 0f;
@@ -14,7 +16,6 @@ public class Camera_Script : MonoBehaviour
     [SerializeField] float defaultRotY = 0f;
         float xRotation;
         float yRotation;
-    public GameObject Pointer;
 
     //Planet Camera Stuff
     public Camera Cam1;
@@ -26,7 +27,7 @@ public class Camera_Script : MonoBehaviour
     InputAction lookAction;
     InputAction clickAction;
     InputAction rightClickAction;
-    InputAction cursorAction;
+    public InputAction cursorAction;
     
     
     void Start()
@@ -42,6 +43,7 @@ public class Camera_Script : MonoBehaviour
         Cam2.gameObject.SetActive(false);
         Cam3.gameObject.SetActive(false);
         Pointer2.SetActive(false);
+        Pointer3.SetActive(false);
 
         MainCam.gameObject.SetActive(true);
         Pointer.SetActive(true);
@@ -54,8 +56,7 @@ public class Camera_Script : MonoBehaviour
         {
             CamMovement();
         }
-
-        if (Cam1.gameObject.activeSelf || Cam2.gameObject.activeSelf || Cam3.gameObject.activeSelf)
+        else if (Cam1.gameObject.activeSelf || Cam2.gameObject.activeSelf || Cam3.gameObject.activeSelf)
         {
             CursorMovement();
 
@@ -65,10 +66,9 @@ public class Camera_Script : MonoBehaviour
                 ReturnToMain();
             }
         }
-
-        if (MainCam.gameObject.activeSelf && uiScript.PauseMenu.activeSelf == true)
+        else if (uiScript.PauseMenu.activeSelf == true)
         {
-            CursorMovement();
+            PauseControl();
         }
     }
 
@@ -85,6 +85,7 @@ public class Camera_Script : MonoBehaviour
     {
         //Cursor
         Pointer2.SetActive(false);
+        Pointer3.SetActive(false);
 
         Cursor.lockState = CursorLockMode.Locked;
         Pointer.SetActive(true);
@@ -99,7 +100,6 @@ public class Camera_Script : MonoBehaviour
         yRotation = Mathf.Clamp(yRotation, -clampY, clampY);
 
         MainCam.transform.rotation = Quaternion.Euler(xRotation + defaultRotX, yRotation + defaultRotY, 0f);
-    
     }
     
     void MouseOverlap() 
@@ -148,11 +148,12 @@ public class Camera_Script : MonoBehaviour
     #endregion
 
     #region Planet Cameras
-    public void CursorMovement()
+    void CursorMovement()
     {
         //Cursor
         Cursor.visible = false;
         Pointer.SetActive(false);
+        Pointer3.SetActive(false);
 
         Cursor.lockState = CursorLockMode.Confined;
         Pointer2.SetActive(true);
@@ -173,6 +174,25 @@ public class Camera_Script : MonoBehaviour
 
             MainCam.gameObject.SetActive(true);
             Pointer.SetActive(true);
+    }
+    #endregion
+
+    #region During Pause
+    void PauseControl()
+    {
+        //Cursor
+        Cursor.visible = false;
+        Pointer.SetActive(false);
+        Pointer2.SetActive(false);
+
+        Cursor.lockState = CursorLockMode.Confined;
+        Pointer3.SetActive(true);
+
+        //Movement
+        Vector2 cursorInput = cursorAction.ReadValue<Vector2>();
+        float x = cursorInput.x;
+        float y = cursorInput.y;
+        Pointer3.transform.position = new Vector3(x, y, 0f);
     }
     #endregion
 }
