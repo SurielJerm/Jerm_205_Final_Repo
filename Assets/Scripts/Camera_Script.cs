@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class Camera_Script : MonoBehaviour
 {
-    public UI_Script uiScript;
+    UI_Script uiScript;
 
     //Main Camera Stuff
     public Camera MainCam;
@@ -14,8 +14,8 @@ public class Camera_Script : MonoBehaviour
     [SerializeField] float clampY = 0f;
     [SerializeField] float defaultRotX = 0f;
     [SerializeField] float defaultRotY = 0f;
-        float xRotation;
-        float yRotation;
+    float xRotation;
+    float yRotation;
 
     //Planet Camera Stuff
     public Camera Cam1;
@@ -25,8 +25,8 @@ public class Camera_Script : MonoBehaviour
     
     //Inputs
     InputAction lookAction;
-    InputAction clickAction;
-    InputAction rightClickAction;
+    public InputAction clickAction;
+    public InputAction rightClickAction;
     public InputAction cursorAction;
     
     
@@ -165,7 +165,7 @@ public class Camera_Script : MonoBehaviour
         Pointer2.transform.position = new Vector3(x, y, 0f);
     }
 
-    void ReturnToMain()
+    public void ReturnToMain()
     {
             Cam1.gameObject.SetActive(false);
             Cam2.gameObject.SetActive(false);

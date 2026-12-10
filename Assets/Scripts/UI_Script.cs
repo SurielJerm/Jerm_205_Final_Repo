@@ -1,18 +1,23 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class UI_Script : MonoBehaviour
 {
-    public GameObject PauseMenu;
-    public Camera_Script camScript;
+    //Scripts
+    Camera_Script camScript;
 
+    public GameObject PauseMenu;
+
+    //Inputs
     InputAction pauseAction;
 
     void Start()
     {
         pauseAction = InputSystem.actions.FindAction("Pause");
         camScript = GameObject.FindGameObjectWithTag("Camera Manager").GetComponent<Camera_Script>();
+        //camScript = GameObject.FindFirstObjectByType<Camera_Script>();
 
         PauseMenu.SetActive(false);
     }
@@ -22,10 +27,6 @@ public class UI_Script : MonoBehaviour
         if (pauseAction.IsPressed())
         {
             PauseGame();
-        }
-        else if (PauseMenu.activeSelf == true && pauseAction.IsPressed())
-        {
-            ResumeGame();
         }
     }
 
@@ -48,4 +49,17 @@ public class UI_Script : MonoBehaviour
         SceneManager.LoadSceneAsync(0);
     }
     #endregion
+
+    #region Planet 1 Stuff
+    
+    #endregion
+
+    #region Planet 2 Stuff
+    
+    #endregion
+
+    #region Planet 3 Stuff
+
+    #endregion
 }
+
