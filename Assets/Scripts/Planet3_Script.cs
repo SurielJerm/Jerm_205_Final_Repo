@@ -34,7 +34,8 @@ public class Planet3_Script : MonoBehaviour
         sunScript = GameObject.FindFirstObjectByType<Sun_Script>();
         planet1Script = GameObject.FindFirstObjectByType<Planet1_Script>();
         planet2Script = GameObject.FindFirstObjectByType<Planet2_Script>();
-        //lonelyMeter.value = 0f;
+        //lonelyMeter = GameObject.FindAnyObjectByType<Lonely Meter>();
+        lonelyMeter.value = 0f;
         P3Menu1.SetActive(false);
         P3Therapy.SetActive(false);
         P3Happy.SetActive(false);
@@ -43,46 +44,43 @@ public class Planet3_Script : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        // if (camScript.Cam3.gameObject.activeSelf == true && lonelyMeter.value < 10f)
-        // {
-        //     Planet3Sad();
-        // }
-        // else if (camScript.Cam3.gameObject.activeSelf == true && lonelyMeter.value == 10f)
-        // {
-        //     Planet3Happy();
-        // }
+        if (camScript.Cam3.gameObject.activeSelf == true && lonelyMeter.value < 10f)
+        {
+            Planet3Sad();
+        }
+        else if (camScript.Cam3.gameObject.activeSelf == true && lonelyMeter.value == 10f)
+        {
+            Planet3Happy();
+        }
     }
 
     #region Phases
-    // public void Planet3Sad()
-    // {
-    //     sadEyes.SetActive(true);
-    //     sadMouth.SetActive(true);
-    //     //sadEyes.transform.LookAt(camScript.Cam3.transform);
-    //     //sadMouth.transform.LookAt(camScript.Cam3.transform);
-    // }
+    public void Planet3Sad()
+    {
+        sadEyes.SetActive(true);
+        sadMouth.SetActive(true);
+    }
 
-    // public void Therapy3()
-    // {
-    //     P3Menu1.SetActive(false);
+    public void Therapy3()
+    {
+        P3Menu1.SetActive(false);
 
-    //     P3Therapy.SetActive(true);
-    //     if (camScript.clickAction.IsInProgress())
-    //     {
-    //         sadMouth.SetActive(false);
+        P3Therapy.SetActive(true);
+        if (camScript.clickAction.IsInProgress())
+        {
+            sadMouth.SetActive(false);
 
-    //         talkingMouth.SetActive(true);
-    //         //talkingMouth.transform.LookAt(camScript.Cam3.transform);
-    //         lonelyMeter.value += relief;
-    //     }
-    // }
+            talkingMouth.SetActive(true);
+            lonelyMeter.value += relief;
+        }
+    }
 
-    // public void Planet3Happy()
-    // {
-    //     P3Therapy.SetActive(false);
+    public void Planet3Happy()
+    {
+        P3Therapy.SetActive(false);
 
-    //     P3Happy.SetActive(true);
-    //     happyFace.SetActive(true);
-    // }
+        P3Happy.SetActive(true);
+        happyFace.SetActive(true);
+    }
     #endregion
 }

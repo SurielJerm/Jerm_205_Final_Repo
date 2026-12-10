@@ -49,17 +49,5 @@ public class UI_Script : MonoBehaviour
         SceneManager.LoadSceneAsync(0);
     }
     #endregion
-
-    #region Planet 1 Stuff
-    
-    #endregion
-
-    #region Planet 2 Stuff
-    
-    #endregion
-
-    #region Planet 3 Stuff
-
-    #endregion
 }
 

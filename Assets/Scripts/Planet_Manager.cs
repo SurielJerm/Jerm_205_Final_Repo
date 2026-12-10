@@ -39,36 +39,36 @@ public class Planet_Manager : MonoBehaviour
     void FixedUpdate()
     {
        Orbit();
-       //Interact();
+       Interact();
     }
 
-    // public void Interact()
-    // {
-    //     if (camScript.MainCam.gameObject.activeSelf == true)
-    //     {
-    //         currentCam = camScript.MainCam;
-    //     }
-    //     else if (camScript.Cam1.gameObject.activeSelf == true)
-    //     {
-    //         currentCam = camScript.Cam1;
-    //     }
-    //     else if (camScript.Cam2.gameObject.activeSelf == true)
-    //     {
-    //         currentCam = camScript.Cam2;
-    //     }
-    //     else if (camScript.Cam3.gameObject.activeSelf == true)
-    //     {
-    //         currentCam = camScript.Cam3;
-    //     }
+    public void Interact()
+    {
+        if (camScript.MainCam.gameObject.activeSelf == true)
+        {
+            currentCam = camScript.MainCam;
+        }
+        else if (camScript.Cam1.gameObject.activeSelf == true)
+        {
+            currentCam = camScript.Cam1;
+        }
+        else if (camScript.Cam2.gameObject.activeSelf == true)
+        {
+            currentCam = camScript.Cam2;
+        }
+        else if (camScript.Cam3.gameObject.activeSelf == true)
+        {
+            currentCam = camScript.Cam3;
+        }
         
-    //     Ray interactRay = currentCam.ViewportPointToRay(new Vector3 (0.5f, 0.5f, 0f));
-    //     RaycastHit interactHit = new RaycastHit();
+        Ray interactRay = currentCam.ViewportPointToRay(new Vector3 (0.5f, 0.5f, 0f));
+        RaycastHit interactHit = new RaycastHit();
 
-    //     if (camScript.Cam3.gameObject.activeSelf == true && interactHit.collider.gameObject.CompareTag("Planet3") && planet3Script.lonelyMeter.value < 10f)
-    //     {
-    //         planet3Script.P3Menu1.SetActive(true);
-    //     }
-    // }
+        if (camScript.Cam3.gameObject.activeSelf == true && interactHit.collider.gameObject.CompareTag("Planet3") && planet3Script.lonelyMeter.value < 10f)
+        {
+            planet3Script.P3Menu1.SetActive(true);
+        }
+    }
 
     #region Planet Orbit
     public void Orbit()
